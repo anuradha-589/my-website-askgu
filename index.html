@@ -1,0 +1,65 @@
+<!DOCTYPE html> <!-- Batata hai ki ye HTML5 document hai -->
+<html lang="en"> <!-- Poore page ka root element, language English -->
+<head> <!-- Head: page ki settings (user ko dikhti nahi) -->
+  <meta charset="UTF-8"> <!-- Hindi/English sab characters sahi dikhane ke liye -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Mobile screen par sahi size ke liye -->
+  <title>AskGU_ | One Campus, One Assistant</title> <!-- Browser tab me dikhne wala naam -->
+  <link rel="stylesheet" href="style.css"> <!-- CSS file ko jodta hai -->
+</head> <!-- Head khatam -->
+<body> <!-- Body: jo user ko dikhta hai -->
+
+  <header> <!-- Top bar shuru -->
+    <div> <!-- Left side: naam aur tagline -->
+      <h1>AskGU<span>_</span></h1> <!-- Project ka naam -->
+      <p>One campus, one assistant, endless solutions</p> <!-- Tagline PPT se -->
+    </div> <!-- Left side khatam -->
+    <div class="header-actions"> <!-- Right side: bell aur admin -->
+      <button class="btn-ghost" id="bell" onclick="showReminders()">🔔<span id="badge">0</span></button> <!-- Bell: click par reminders -->
+      <button class="btn-main" id="adminBtn" onclick="adminButtonClick()">Admin login</button> <!-- Click par login popup khule -->
+    </div> <!-- Right side khatam -->
+  </header> <!-- Header khatam -->
+
+  <main> <!-- Main content shuru -->
+    <div class="controls"> <!-- Search aur filter wali line -->
+      <input id="search" placeholder="Search faculty, department, event or club..." oninput="render()"> <!-- Har key dabane par render() chale -->
+      <select id="typeFilter" onchange="render()"> <!-- Event type filter, change par render() -->
+        <option value="all">All event types</option> <!-- Default: sab dikhao -->
+        <option>Hackathon</option> <!-- Hackathon events -->
+        <option>Quiz</option> <!-- Quiz events -->
+        <option>Guest Talk</option> <!-- Guest speaker events -->
+        <option>Club Event</option> <!-- Club ke events -->
+      </select> <!-- Filter khatam -->
+    </div> <!-- Controls khatam -->
+
+    <div class="tabs"> <!-- Teen modules ke tabs -->
+      <button class="tab" id="tab-faculty" onclick="setTab('faculty')">🏫 Find Faculty</button> <!-- Module 1 -->
+      <button class="tab active" id="tab-events" onclick="setTab('events')">📅 Discover Events</button> <!-- Module 2 (default) -->
+      <button class="tab" id="tab-clubs" onclick="setTab('clubs')">🎓 Join Clubs</button> <!-- Module 3 -->
+    </div> <!-- Tabs khatam -->
+
+    <div id="adminArea"></div> <!-- Admin form yahan JS se aayega (login ke baad) -->
+    <div id="results"></div> <!-- Saare cards yahan JS se banenge -->
+  </main> <!-- Main khatam -->
+
+  <dialog id="adminDialog"> <!-- Admin login popup -->
+    <form method="dialog"> <!-- method="dialog" = submit par popup band -->
+      <h3>Admin login</h3> <!-- Popup ka title -->
+      <input id="adminPass" type="password" placeholder="Password (demo: admin123)"> <!-- Password box -->
+      <button class="btn-main" onclick="adminLogin(event)">Login</button> <!-- Click par adminLogin() chale -->
+    </form> <!-- Form khatam -->
+  </dialog> <!-- Login popup khatam -->
+
+  <dialog id="regDialog"> <!-- Event registration popup (app ke andar hi form) -->
+    <form method="dialog"> <!-- Form shuru -->
+      <h3 id="regTitle">Register</h3> <!-- Event ka naam JS se aayega -->
+      <input id="regName" placeholder="Your name" required> <!-- Naam (zaroori) -->
+      <input id="regEmail" type="email" placeholder="College email" required> <!-- Email (zaroori) -->
+      <button class="btn-main" onclick="submitReg(event)">Confirm registration</button> <!-- Submit button -->
+    </form> <!-- Form khatam -->
+  </dialog> <!-- Registration popup khatam -->
+
+  <div id="toast"></div> <!-- Chhota notification message box -->
+
+  <script src="script.js"></script> <!-- JavaScript file ko jodta hai -->
+</body> <!-- Body khatam -->
+</html> <!-- Page khatam -->

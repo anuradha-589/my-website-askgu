@@ -1,0 +1,96 @@
+:root { /* :root = global variables, poore page me use honge */
+      --navy: #0a020df8; /* Dark blue: header aur text ka main color */
+      --saffron: #8cc1f3d6; /* Yellow-orange: buttons aur highlights */
+      --paper: #f6f3ec; /* Halka background color */
+      --white: #ffffff; /* White color card ke liye */
+      --muted: #5b6475; /* Grey color chhote text ke liye */
+    } /* :root khatam */
+
+    * { box-sizing: border-box; } /* Padding ko width ke andar count karo (layout aasaan) */
+    body { /* Poore page ki body ka style */
+      margin: 0; /* Default gap hatao */
+      font-family: system-ui, "Segoe UI", sans-serif; /* Font: device ka default sundar font */
+      background: var(--paper); /* Background upar wale variable se */
+      color: var(--navy); /* Text color navy */
+    } /* body khatam */
+
+    header { /* Top header bar */
+      background: var(--navy); /* Navy background */
+      color: var(--white); /* White text */
+      padding: 18px 24px; /* Andar ki jagah: upar-neeche 18, left-right 24 */
+      display: flex; /* Flexbox: items ek line me */
+      justify-content: space-between; /* Ek left, ek right me */
+      align-items: center; /* Vertically beech me */
+      flex-wrap: wrap; /* Chhoti screen par neeche aa jaye */
+      gap: 10px; /* Items ke beech gap */
+    } /* header khatam */
+    header h1 { margin: 0; font-size: 28px; } /* Logo text ka size, margin hataya */
+    header h1 span { color: var(--saffron); } /* Naam ka "_" saffron me */
+    header p { margin: 2px 0 0; font-size: 13px; opacity: .8; } /* Tagline chhoti aur halki */
+    .header-actions { display: flex; gap: 10px; align-items: center; } /* Bell aur Admin button ek line me */
+
+    button { /* Saare buttons ka common style */
+      font: inherit; /* Page wala font hi use karo */
+      cursor: pointer; /* Hover par haath wala cursor */
+      border: none; /* Default border hatao */
+      border-radius: 8px; /* Gol corners */
+      padding: 9px 16px; /* Button ke andar gap */
+    } /* button khatam */
+    .btn-main { background: var(--saffron); color: var(--navy); font-weight: 600; } /* Primary button: yellow */
+    .btn-ghost { background: transparent; color: var(--white); border: 1px solid #ffffff66; } /* Header ka outline button */
+    #bell { position: relative; } /* Bell ke upar badge rakhne ke liye */
+    #badge { /* Notification count ka chhota gol circle */
+      background: #d62839; color: #fff; /* Red background, white number */
+      border-radius: 50%; padding: 1px 7px; /* Gol shape */
+      font-size: 12px; margin-left: 4px; /* Chhota text, bell se thoda door */
+    } /* badge khatam */
+
+    main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; } /* Content beech me, max 900px chauda */
+
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; } /* Search aur filter ek line me */
+    input, select, textarea { /* Saare input boxes ka style */
+      font: inherit; padding: 10px 12px; /* Font aur andar ka gap */
+      border: 1px solid #c9ccd4; border-radius: 8px; /* Halka border, gol corner */
+      background: var(--white); /* White box */
+    } /* input khatam */
+    #search { flex: 1; min-width: 200px; } /* Search bar bachi hui poori jagah le */
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; } /* Teeno tab buttons ek line me */
+    .tab { background: var(--white); color: var(--navy); border: 1px solid #c9ccd4; } /* Normal tab: white */
+    .tab.active { background: var(--navy); color: var(--white); } /* Jo tab chuna hai wo dark dikhe */
+
+    .card { /* Har result ka card */
+      background: var(--white); /* White background */
+      border-left: 5px solid var(--saffron); /* Left me yellow patti */
+      border-radius: 10px; padding: 14px 16px; /* Corner aur andar ka gap */
+      margin-bottom: 12px; /* Cards ke beech gap */
+    } /* card khatam */
+    .card h3 { margin: 0 0 6px; } /* Card ka title */
+    .card p { margin: 3px 0; font-size: 14px; } /* Card ki lines */
+    .tag { /* Chhota label jaise "Hackathon" */
+      display: inline-block; background: var(--navy); color: #fff; /* Dark label */
+      font-size: 12px; padding: 2px 8px; border-radius: 20px; /* Chhota aur gol */
+    } /* tag khatam */
+    .muted { color: var(--muted); } /* Grey text ke liye helper class */
+
+    .admin-panel { /* Admin ka event-add form wala box */
+      background: #fff6dd; border: 1px dashed var(--saffron); /* Halka yellow + dotted border */
+      padding: 14px; border-radius: 10px; margin-bottom: 16px; /* Gap aur corner */
+      display: grid; gap: 8px; /* Form fields upar-neeche */
+    } /* admin-panel khatam */
+
+    dialog { border: none; border-radius: 12px; padding: 20px; width: min(380px, 92vw); } /* Popup box ka size */
+    dialog::backdrop { background: #14213d99; } /* Popup ke peeche ka dhundhla parda */
+    dialog form { display: grid; gap: 10px; } /* Popup ke form fields upar-neeche */
+
+    #toast { /* Neeche aane wala notification message */
+      position: fixed; bottom: 20px; left: 50%; /* Screen ke neeche beech me */
+      transform: translateX(-50%) translateY(100px); /* Shuru me screen se bahar chhupa */
+      background: var(--navy); color: #fff; padding: 12px 20px; /* Dark box, white text */
+      border-radius: 10px; transition: transform .3s; /* Smoothly upar aaye */
+    } /* toast khatam */
+    #toast.show { transform: translateX(-50%) translateY(0); } /* .show lagte hi screen par aa jaye */
+
+.tag.expired { background: #d62839; margin-left: 6px; vertical-align: middle; } /* "Expired" label: laal rang ka */
+.btn-del { background: #fde8ea; color: #b3202f; border: 1px solid #f3b7bd; margin-left: 8px; padding: 6px 12px; font-size: 13px; } /* Delete button: halka laal */
+.btn-del:hover { background: #d62839; color: #fff; } /* Hover par gehra laal */
